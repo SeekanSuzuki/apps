@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>構図の枠</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>構図の枠</h1>
+    <p class="lead">場面を選ぶと、カメラに構図の枠を重ねて、撮る位置を教えます。</p>
+  </header>
+
+  <section aria-labelledby="h-scene">
+    <h2 id="h-scene">場面</h2>
+    <div id="scenes" class="chips" role="group" aria-label="場面"></div>
+  </section>
+
+  <section aria-labelledby="h-range">
+    <h2 id="h-range">写す範囲</h2>
+    <div id="modes" class="chips" role="group" aria-label="写す範囲"></div>
+    <p id="rec" class="note"></p>
+  </section>
+
+  <section aria-labelledby="h-cam">
+    <h2 id="h-cam">枠</h2>
+    <div id="stage" class="stage">
+      <video id="video" playsinline muted></video>
+      <svg id="overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <p id="tip" class="tip"></p>
+    <p id="cam-note" class="note" role="status"></p>
+    <div class="row">
+      <button id="cam-btn" type="button" class="primary">カメラを開く</button>
+      <button id="shutter" type="button" class="shutter" disabled>撮る</button>
+    </div>
+    <p id="saved" class="note" role="status"></p>
+  </section>
+
+  <footer>
+    <p class="note">枠は場面ごとの目安です(顔の認識はしません)。写真は端末に保存され、外へは送りません。枠と線は写真に写りません。</p>
+  </footer>
+</main>
+<canvas id="snap" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>
