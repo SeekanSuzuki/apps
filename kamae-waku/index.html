@@ -14,27 +14,27 @@
 <main>
   <header>
     <h1>構図の枠</h1>
-    <p class="lead">場面を選ぶと、カメラに構図の枠を重ねて、撮る位置を教えます。</p>
+    <p class="lead">場面とポーズを選んで、枠に合わせて撮る。</p>
   </header>
 
-  <section aria-labelledby="h-scene">
-    <h2 id="h-scene">場面</h2>
+  <section class="card" aria-labelledby="h-scene">
+    <h2 id="h-scene"><span class="n">1</span>場面</h2>
     <div id="scenes" class="chips" role="group" aria-label="場面"></div>
   </section>
 
-  <section aria-labelledby="h-range">
-    <h2 id="h-range">写す範囲</h2>
-    <div id="modes" class="chips" role="group" aria-label="写す範囲"></div>
-    <p id="rec" class="note"></p>
-  </section>
-
-  <section aria-labelledby="h-cam">
-    <h2 id="h-cam">枠</h2>
+  <section class="card" aria-labelledby="h-cam">
+    <h2 id="h-cam"><span class="n">2</span>枠に合わせる</h2>
     <div id="stage" class="stage">
       <video id="video" playsinline muted></video>
       <svg id="overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
     <p id="tip" class="tip"></p>
+    <div class="label">ポーズ</div>
+    <div id="poses" class="chips" role="group" aria-label="ポーズ"></div>
+    <div class="call"><span class="label">声かけ</span><p id="call"></p></div>
+    <div class="label">写す範囲</div>
+    <div id="modes" class="chips" role="group" aria-label="写す範囲"></div>
+    <p id="rec" class="note"></p>
     <p id="cam-note" class="note" role="status"></p>
     <div class="row">
       <button id="cam-btn" type="button" class="primary">カメラを開く</button>
@@ -43,8 +43,19 @@
     <p id="saved" class="note" role="status"></p>
   </section>
 
+  <section class="card" aria-labelledby="h-guide">
+    <h2 id="h-guide"><span class="n">3</span>撮り方の目安</h2>
+    <svg id="side" class="side" viewBox="0 0 120 80" role="img" aria-label="カメラの高さと距離の図"></svg>
+    <dl class="guide">
+      <dt>高さ</dt><dd id="g-height"></dd>
+      <dt>距離</dt><dd id="g-dist"></dd>
+      <dt>光</dt><dd id="g-light"></dd>
+      <dt class="ng">避ける</dt><dd id="g-avoid"></dd>
+    </dl>
+  </section>
+
   <footer>
-    <p class="note">枠は場面ごとの目安です(顔の認識はしません)。写真は端末に保存され、外へは送りません。枠と線は写真に写りません。</p>
+    <p class="note">枠と目安は一般的な撮り方のコツです。顔の認識や判定はしません。写真は端末に保存され、外へは送りません。枠と線は写真に写りません。</p>
   </footer>
 </main>
 <canvas id="snap" hidden></canvas>
